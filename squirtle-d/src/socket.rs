@@ -31,7 +31,7 @@ pub fn start(sock: &str) -> std::io::Result<()> {
                                 stream.shutdown(std::net::Shutdown::Write)?;
                             },
                             "stop" => {
-                                log::debug!("Received a stop signal");
+                                log::info!("Received a stop signal");
                                 stream.shutdown(Both).expect("Failed to stop the stream :S");
                                 log::debug!("Deleting the now unused socket file");
                                 std::fs::remove_file(sock).expect("Unable to delete the old UNIX socket file");

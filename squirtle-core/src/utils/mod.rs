@@ -1,5 +1,9 @@
 mod logger;
 
+// Note: In the long run I would prefer a smarter way to check permission.
+// Like, what about groups? Or other more advanced UNIX permission shenanigans.
+// (Note to the note: I shouldn't use anything SystemD-adjacent stuff, as I would like Squirtle
+//  to be able to do shit on a maximum of setups, even BSD-based ones ideally)
 /// Quickly check if the program is launched with ROOT permissions, and make it exit if it's not
 /// the case.
 pub fn root_check() {
